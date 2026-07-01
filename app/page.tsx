@@ -1,3 +1,5 @@
+import Footer from "./components/Footer";
+import Gallery from "./components/Gallery";
 import Reviews from "./components/Reviews";
 import WhyChoose from "./components/WhyChoose";
 import BestSeller from "./components/BestSeller";
@@ -14,6 +16,8 @@ export default function Home() {
       <WhyChoose /> 
       <BestSeller />
       <Reviews />
+      <Gallery />
+      <Footer />
     </main>
   );
 }
