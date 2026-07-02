@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { Heart, ShoppingCart, Star } from "lucide-react";
 
@@ -16,6 +19,8 @@ export default function ProductCard({
 }: {
   product: Product;
 }) {
+  const [liked, setLiked] = useState(false);
+
   return (
     <div className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
 
@@ -34,8 +39,20 @@ export default function ProductCard({
           </span>
         )}
 
-        <button className="absolute top-4 right-4 bg-white p-2 rounded-full shadow">
-          <Heart size={18} />
+        {/* Wishlist */}
+
+        <button
+          onClick={() => setLiked(!liked)}
+          className="absolute top-4 right-4 bg-white p-2 rounded-full shadow hover:scale-110 transition"
+        >
+          <Heart
+            size={20}
+            className={
+              liked
+                ? "fill-pink-600 text-pink-600"
+                : "text-gray-500"
+            }
+          />
         </button>
 
       </div>
