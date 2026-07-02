@@ -1,7 +1,11 @@
+"use client";
 import Link from "next/link";
 import { Search, Heart, ShoppingCart, User } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 export default function Navbar() {
+  const { cart } = useCart();
+
   return (
     <nav className="flex items-center justify-between px-8 py-4 bg-white shadow-md sticky top-0 z-50">
 
@@ -16,24 +20,12 @@ export default function Navbar() {
       {/* Menu */}
       <div className="hidden md:flex gap-8 font-medium text-gray-700">
 
-        <Link href="/" className="hover:text-pink-600 transition">
+        <Link href="/" className="hover:text-pink-600">
           Home
         </Link>
 
-        <Link href="/shop" className="hover:text-pink-600 transition">
+        <Link href="/shop" className="hover:text-pink-600">
           Shop
-        </Link>
-
-        <Link href="/" className="hover:text-pink-600 transition">
-          Categories
-        </Link>
-
-        <Link href="/customize" className="hover:text-pink-600 transition">
-          Custom Gifts
-        </Link>
-
-        <Link href="/contact" className="hover:text-pink-600 transition">
-          Contact
         </Link>
 
       </div>
@@ -41,17 +33,23 @@ export default function Navbar() {
       {/* Right Side */}
       <div className="flex items-center gap-5">
 
-        <Search className="cursor-pointer hover:text-pink-600 transition" />
+        <Search className="cursor-pointer hover:text-pink-600" />
 
-        <Link href="/wishlist">
-          <Heart className="cursor-pointer hover:text-pink-600 transition" />
+        <Heart className="cursor-pointer hover:text-pink-600" />
+
+        <Link href="/cart" className="relative">
+
+          <ShoppingCart className="cursor-pointer hover:text-pink-600" />
+
+          {cart.length > 0 && (
+            <span className="absolute -top-2 -right-2 bg-pink-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+              {cart.length}
+            </span>
+          )}
+
         </Link>
 
-        <Link href="/cart">
-          <ShoppingCart className="cursor-pointer hover:text-pink-600 transition" />
-        </Link>
-
-        <User className="cursor-pointer hover:text-pink-600 transition" />
+        <User className="cursor-pointer hover:text-pink-600" />
 
       </div>
 

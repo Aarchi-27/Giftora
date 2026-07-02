@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Heart, ShoppingCart, Star } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 type Product = {
   id: number;
@@ -21,6 +22,8 @@ export default function ProductCard({
 }) {
   const [liked, setLiked] = useState(false);
 
+  const { addToCart } = useCart();
+
   return (
     <div className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
 
@@ -38,8 +41,6 @@ export default function ProductCard({
             Bestseller
           </span>
         )}
-
-        {/* Wishlist */}
 
         <button
           onClick={() => setLiked(!liked)}
@@ -68,30 +69,25 @@ export default function ProductCard({
         </h3>
 
         <div className="flex items-center gap-2 mt-3">
-
           <Star
             size={18}
             className="fill-yellow-400 text-yellow-400"
           />
-
           <span>{product.rating}</span>
-
         </div>
 
         <div className="mt-4">
-
           <span className="text-2xl font-bold text-pink-600">
             ₹{product.price}
           </span>
-
         </div>
 
-        <button className="w-full mt-6 bg-pink-600 text-white py-3 rounded-full hover:bg-pink-700 transition flex justify-center items-center gap-2">
-
+        <button
+          onClick={() => addToCart(product)}
+          className="w-full mt-6 bg-pink-600 text-white py-3 rounded-full hover:bg-pink-700 transition flex justify-center items-center gap-2"
+        >
           <ShoppingCart size={18} />
-
           Add to Cart
-
         </button>
 
       </div>
